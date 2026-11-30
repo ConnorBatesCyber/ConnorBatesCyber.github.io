@@ -153,12 +153,6 @@ nav a[aria-current="page"] {
     background-color: #24558d;
 }
 
-/* Sound Toggle Keyboard Focus */
-#sound-toggle:focus-visible {
-    outline: 3px solid #ffcc00;
-    outline-offset: 3px;
-}
-
 /* ==========================================
    4. Main Content and General Cards
    ========================================== */
@@ -219,34 +213,59 @@ main img {
     border-radius: 8px;
 }
 
-/* Center About Page Paragraphs */
-#about p {
+/* Shared Centered Paragraph and Caption Styling */
+#about p,
+#skills p,
+#projects > p,
+#projects article.project-card p,
+#projects figure figcaption,
+#resume p,
+#contact p {
     text-align: center;
     max-width: 900px;
     margin: 12px auto;
 }
 
-/* Center Professional Interests List */
-#about ul {
+/* Shared About and Skills List Styling */
+#about ul,
+#skills ul {
     width: 100%;
     max-width: 500px;
-    box-sizing: border-box;
     margin: 20px auto;
     padding-left: 26px;
     text-align: left;
 }
 
-/* Keep Professional Interests Bullets Left-Aligned */
-#about li {
+/* Shared About and Skills Bullet Point Styling */
+#about li,
+#skills li {
     text-align: left;
     margin-bottom: 0.5em;
     line-height: 1.6;
 }
 
-/* Center and Underline About Page Headings */
+/* Shared Centered and Underlined Headings */
 #about h1,
 #about h2,
-#about h3 {
+#about h3,
+.home-grid .home-card h2,
+.home-grid .home-card h3,
+#skills h1,
+#skills h2,
+#skills h3,
+#knowledge h2,
+#projects h1,
+#projects h2,
+#projects h3,
+#projects h4,
+#projects h5,
+#resume h1,
+#resume h2,
+#resume h3,
+#contact h1,
+#contact h2,
+#contact h3,
+#location h2 {
     text-align: center;
     text-decoration: none;
     width: fit-content;
@@ -257,18 +276,16 @@ main img {
     border-bottom: 2px solid #00aaff;
 }
 
-
 /* ==========================================
    5. Action Links and Buttons
    ========================================== */
 
 /* Shared Link Button Appearance */
-.action-link {
-    box-sizing: border-box;
+.action-link,
+#contact a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    vertical-align: middle;
     width: 225px;
     max-width: 100%;
     min-height: 48px;
@@ -284,15 +301,29 @@ main img {
     overflow-wrap: anywhere;
 }
 
+/* Action Link Vertical Alignment */
+.action-link {
+    vertical-align: middle;
+}
+
 /* Link Button Hover and Focus */
 .action-link:hover,
-.action-link:focus {
+.action-link:focus,
+#contact a:hover,
+#contact a:focus {
     background-color: #084c70;
     color: #ffffff;
+}
+
+/* Link Button Text Decoration */
+.action-link:hover,
+.action-link:focus {
     text-decoration: none;
 }
 
-.action-link:focus-visible {
+/* Link Button Keyboard Focus */
+.action-link:focus-visible,
+#contact a:focus-visible {
     outline: 3px solid #1a83ae;
     outline-offset: 3px;
 }
@@ -352,19 +383,6 @@ main article > .action-link {
     text-align: center;
 }
 
-/* Center and Underline Homepage Card Headings */
-.home-grid .home-card h2,
-.home-grid .home-card h3 {
-    text-align: center;
-    text-decoration: none;
-    border-bottom: 2px solid #00aaff;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 4px;
-}
-
 /* Center Homepage Card Paragraphs */
 .home-grid .home-card p {
     text-align: center;
@@ -387,70 +405,18 @@ main article > .action-link {
     text-align: center;
 }
 
-/* Center and Standardize Card Buttons */
+/* Center Homepage Card Buttons */
 .home-grid .home-card .action-link {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 225px;
-    max-width: 100%;
-    min-height: 48px;
-    padding: 10px 14px;
     margin-left: auto;
     margin-right: auto;
-    text-align: center;
 }
-
-/* Buttons Placed Directly Inside Cards */
-.home-grid .home-card > .action-link {
-    margin-top: auto;
-}
-
 
 /* ==========================================
    7. Skills Page
    ========================================== */
 
-/* Center Skills Page Paragraphs */
-#skills p {
-    text-align: center;
-    max-width: 900px;
-    margin: 12px auto;
-}
-
-/* Align All Skills Lists Consistently */
-#skills ul {
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    margin: 20px auto;
-    padding-left: 26px;
-    text-align: left;
-}
-
-/* Keep All Skills Bullet Points Left-Aligned */
-#skills li {
-    text-align: left;
-    margin-bottom: 0.5em;
-    line-height: 1.6;
-}
-
-/* Center and Underline Skills Page Headings */
-#skills h1,
-#skills h2,
-#skills h3 {
-    text-align: center;
-    text-decoration: none;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #00aaff;
-}
-
 /* Technical Knowledge Section */
-#technical-knowledge,
 #knowledge {
     padding: 2em 1em;
     margin: 2em auto;
@@ -458,26 +424,16 @@ main article > .action-link {
 }
 
 /* Center Technical Knowledge Introduction */
-#technical-knowledge > p,
 #knowledge > p {
     text-align: center;
 }
 
-/* Center and Underline Technical Knowledge Heading */
-#technical-knowledge h2,
+/* Technical Knowledge Heading Spacing */
 #knowledge h2 {
-    text-align: center;
-    text-decoration: none;
-    width: fit-content;
-    max-width: 100%;
     margin: 0 auto 1em;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #00aaff;
 }
 
-
 /* Underline and Center Technical Knowledge Terms */
-#technical-knowledge dt,
 #knowledge dt {
     font-weight: bold;
     text-align: center;
@@ -489,7 +445,6 @@ main article > .action-link {
 }
 
 /* Center Technical Knowledge Descriptions */
-#technical-knowledge dd,
 #knowledge dd {
     text-align: center;
     margin: 0.5em 0 1em;
@@ -614,22 +569,6 @@ main article > .action-link {
     opacity: 0.85;
 }
 
-/* Center Projects Page Introduction */
-#projects > p {
-    max-width: 900px;
-    margin: 12px auto;
-    text-align: center;
-}
-
-/* Center Project Descriptions and Image Captions */
-#projects article.project-card p,
-#projects figure figcaption,
-#projects .caption {
-    max-width: 900px;
-    margin: 12px auto;
-    text-align: center;
-}
-
 /* Center Project Figures */
 #projects figure {
     max-width: 100%;
@@ -653,22 +592,6 @@ main article > .action-link {
     margin: 20px auto;
     padding-left: 26px;
     text-align: left;
-}
-
-/* Center and Underline Project Headings */
-#projects h1,
-#projects h2,
-#projects h3,
-#projects h4,
-#projects h5 {
-    text-align: center;
-    text-decoration: none;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #00aaff;
 }
 
 /* Screenshot Viewing Instructions */
@@ -733,31 +656,35 @@ main article > .action-link {
     font-weight: bold;
 }
 
+/* Project Video Container */
+#projects .project-video {
+    margin: 24px auto;
+    padding: 16px;
+    border: 1px solid #00aaff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Responsive Project Video */
+#projects .project-video video {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 16px auto;
+    background-color: #000000;
+    border-radius: 6px;
+}
+
+/* Video Caption Styling */
+#projects .project-video video::cue {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.85);
+}
 
 /* ==========================================
    9. Resume Page
    ========================================== */
-
-/* Center and Underline Resume Page Headings */
-#resume h1,
-#resume h2,
-#resume h3 {
-    text-align: center;
-    text-decoration: none;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #00aaff;
-}
-
-/* Center Resume Page Paragraphs */
-#resume p {
-    max-width: 900px;
-    margin: 12px auto;
-    text-align: center;
-}
 
 /* Align Resume Page Lists */
 #resume ul,
@@ -780,66 +707,6 @@ main article > .action-link {
    10. Contact Page
    ========================================== */
 
-/* Center and Underline Contact Page Headings */
-#contact h1,
-#contact h2,
-#contact h3,
-#location h2 {
-    text-align: center;
-    text-decoration: none;
-    width: fit-content;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 4px;
-    border-bottom: 2px solid #00aaff;
-}
-
-/* Center Contact Page Paragraphs */
-#contact p {
-    max-width: 900px;
-    margin: 12px auto;
-    text-align: center;
-}
-
-/* Contact Page Link Buttons */
-#contact a {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 225px;
-    max-width: 100%;
-    min-height: 48px;
-    padding: 10px 14px;
-    margin: 6px 0;
-    background-color: #116b94;
-    color: #ffffff;
-    border-radius: 6px;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
-
-/* Center Contact Link Buttons */
-#contact p:has(> a) {
-    text-align: center;
-}
-
-/* Contact Link Hover and Focus */
-#contact a:hover,
-#contact a:focus {
-    background-color: #084c70;
-    color: #ffffff;
-}
-
-#contact a:focus-visible {
-    outline: 3px solid #1a83ae;
-    outline-offset: 3px;
-}
-
 /* Location Section */
 #location {
     background-color: #ffffff;
@@ -860,25 +727,6 @@ main article > .action-link {
     max-width: 700px;
     margin: 0 auto 1.5em;
     line-height: 1.6;
-}
-
-/* Location Action Links */
-#location > a {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 225px;
-    max-width: 100%;
-    min-height: 48px;
-    padding: 10px 14px;
-    margin: 6px auto;
-    border-radius: 6px;
-    text-align: center;
-}
-
-#location p:has(> a) {
-    text-align: center;
 }
 
 /* Google Map */
@@ -923,14 +771,12 @@ th {
 
 input,
 textarea,
-select,
 button {
     font: inherit;
 }
 
 input,
-textarea,
-select {
+textarea {
     max-width: 100%;
     padding: 10px;
     border: 1px solid #9fb1c0;
@@ -941,9 +787,7 @@ textarea {
     width: 100%;
 }
 
-button,
-input[type="submit"],
-input[type="reset"] {
+button {
     background-color: #116b94;
     color: #ffffff;
     border: 0;
@@ -952,11 +796,9 @@ input[type="reset"] {
     cursor: pointer;
 }
 
-button:hover,
-input[type="submit"]:hover {
+button:hover {
     background-color: #084c70;
 }
-
 
 /* Contact Form Layout */
 #contact-form-section {
@@ -991,7 +833,6 @@ input[type="submit"]:hover {
 /* Contact Form Input Fields */
 #contact-form input,
 #contact-form textarea {
-    box-sizing: border-box;
     width: 100%;
     background-color: #173b58;
     color: #ffffff;
@@ -1134,12 +975,6 @@ footer a:focus {
         padding: 5px 4px;
     }
 
-/* Responsive Technical Skills Table */
-#skills-table .table-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
     /* Mobile Visibility */
     .mobile {
         display: block;
@@ -1158,8 +993,7 @@ footer a:focus {
 
     /* Mobile Link Button Sizing */
     .action-link,
-    #contact a,
-    #location > a {
+    #contact a {
         width: min(225px, 100%);
     }
 
@@ -1177,8 +1011,17 @@ footer a:focus {
     #projects .image-instructions {
         padding: 10px 12px;
     }
-}
 
+    /* Mobile Project Video */
+    #projects .project-video {
+        padding: 10px;
+        margin: 16px auto;
+    }
+
+    #projects .project-video video {
+        margin: 10px auto;
+    }
+}
 
 /* ==========================================
    17. Responsive Design - Tablet Grid
@@ -1194,7 +1037,6 @@ footer a:focus {
         height: 450px;
     }
 }
-
 
 /* ==========================================
    18. Responsive Design - Desktop Grid
@@ -1237,8 +1079,7 @@ footer a:focus {
 }
 
     nav,
-    .map,
-    .contact-options {
+    .map {
         display: none;
     }
 
@@ -1267,13 +1108,13 @@ footer a:focus {
         color: #000000;
     }
 
-    /* Hide Screenshot Instructions When Printing */
+    /* Hide Interactive Elements When Printing */
     #projects .expand-hint,
-    #projects .image-instructions {
+    #projects .image-instructions,
+    #projects .project-video {
         display: none;
     }
 }
-
 
 /* ==========================================
    20. Large Desktop Viewport
@@ -1289,6 +1130,18 @@ footer a:focus {
 /* ==========================================
    21. Accessibility
    ========================================== */
+
+/* Sound Toggle Keyboard Focus */
+#sound-toggle:focus-visible {
+    outline: 2px solid #00aaff;
+    outline-offset: 4px;
+}
+
+/* Project Video Keyboard Focus */
+#projects .project-video video:focus-visible {
+    outline: 2px solid #00aaff;
+    outline-offset: 4px;
+}
 
 /* Reduce Screenshot Animation for Motion-Sensitive Users */
 @media (prefers-reduced-motion: reduce) {
