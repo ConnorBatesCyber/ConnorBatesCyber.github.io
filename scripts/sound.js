@@ -1,3 +1,4 @@
+
 /* ==========================================
    Website Sound Effects
    ========================================== */
@@ -7,24 +8,31 @@ const interfaceSound = document.getElementById("interface-sound");
 const soundToggle = document.getElementById("sound-toggle");
 
 // 2. Load Saved Sound Preference
-let soundEnabled = localStorage.getItem("portfolioSound") !== "off";
+let soundEnabled = true;
+
+try {
+    soundEnabled = localStorage.getItem("portfolioSound") !== "off";
+} catch (error) {
+    // Use the default preference if storage is unavailable.
+}
 
 // 3. Update Sound Toggle Button
 function updateSoundToggle() {
-    if (soundEnabled) {
-        soundToggle.textContent = "🔊 Sound On";
-        soundToggle.setAttribute("aria-pressed", "true");
-        soundToggle.setAttribute("aria-label", "Turn website sound off");
-    } else {
-        soundToggle.textContent = "🔇 Sound Off";
-        soundToggle.setAttribute("aria-pressed", "false");
-        soundToggle.setAttribute("aria-label", "Turn website sound on");
+    if (!soundToggle) {
+        return;
     }
+
+    soundToggle.textContent = soundEnabled
+        ? "🔊 Sound On"
+        : "🔇 Sound Off";
+
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.setAttribute("aria-label", "Website sound");
 }
 
 // 4. Play Interface Sound
 function playInterfaceSound() {
-    if (!soundEnabled) {
+    if (!soundEnabled || !interfaceSound) {
         return;
     }
 
@@ -37,41 +45,50 @@ function playInterfaceSound() {
 }
 
 // 5. Toggle Website Sound
-soundToggle.addEventListener("click", function () {
-    soundEnabled = !soundEnabled;
+if (soundToggle) {
+    soundToggle.addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
 
-    localStorage.setItem(
-        "portfolioSound",
-        soundEnabled ? "on" : "off"
-    );
+        try {
+            localStorage.setItem(
+                "portfolioSound",
+                soundEnabled ? "on" : "off"
+            );
+        } catch (error) {
+            // Sound can still be toggled if storage is unavailable.
+        }
 
-    if (!soundEnabled) {
-        interfaceSound.pause();
-        interfaceSound.currentTime = 0;
-    }
+        if (!soundEnabled && interfaceSound) {
+            interfaceSound.pause();
+            interfaceSound.currentTime = 0;
+        }
 
-    updateSoundToggle();
-});
+        updateSoundToggle();
+    });
+}
 
 // 6. Play Sound Before Navigating
 document.querySelectorAll("nav a").forEach(function (link) {
-link.addEventListener("click", function (event) {
-    if (!soundEnabled) {
-        return;
-    }
+    link.addEventListener("click", function (event) {
+        if (!soundEnabled || !interfaceSound) {
+            return;
+        }
 
-    if (event.button !== 0 || event.ctrlKey ||
-        event.metaKey || event.shiftKey || event.altKey) {
-        return;
-    }
+        if (event.defaultPrevented ||
+            event.button !== 0 || event.ctrlKey ||
+            event.metaKey || event.shiftKey || event.altKey ||
+            link.hasAttribute("download") ||
+            (link.target && link.target !== "_self")) {
+            return;
+        }
 
-    event.preventDefault();
+        event.preventDefault();
 
-    playInterfaceSound();
+        playInterfaceSound();
 
-    setTimeout(function () {
-        window.location.href = link.href;
-    }, 250);
+        setTimeout(function () {
+            window.location.href = link.href;
+        }, 250);
     });
 });
 
