@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.600
+Project objective: recommend cyber defense mitigations from CVE data.
+
+00:00:05.600 --> 00:00:11.600
+Load training and testing vulnerability datasets.
+
+00:00:11.600 --> 00:00:21.600
+Inspect, clean and prepare vulnerability records.
+
+00:00:21.600 --> 00:00:32.600
+Transform text into TF-IDF features for machine learning.
+
+00:00:32.600 --> 00:00:46.300
+Train and evaluate a multi-label logistic regression classifier.
+
+00:00:46.300 --> 00:00:58.600
+Review example MITRE ATT&CK mitigation recommendations.
+
+00:00:58.600 --> 00:01:07.600
+Compare experimental model metrics; results require further validation.
+
+00:01:07.600 --> 00:01:19.600
+Summarize findings, limitations and future improvements.
+
