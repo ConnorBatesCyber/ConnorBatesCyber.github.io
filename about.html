@@ -24,9 +24,18 @@
             <h2>Cybersecurity | Computer Information Systems Portfolio</h2>
             <h3>Build. Secure. Solve.</h3>
         </header>
+            <nav>
 
-        <nav>
-            <p>
+                <!-- Mobile Hamburger Menu -->
+                <button id="menu-toggle" type="button"
+                    onclick="hamburger()"
+                    aria-controls="menu-links"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation menu">
+                    &#9776; Menu
+                </button>
+
+                <p id="menu-links">
                 <a href="index.html">Home</a> &nbsp; &#9475; &nbsp;
                 <a href="about.html" aria-current="page">About</a> &nbsp; &#9475; &nbsp;
                 <a href="skills.html">Skills</a> &nbsp; &#9475; &nbsp;
@@ -137,13 +146,17 @@
             <p><a href="mailto:connor.j.bates95@gmail.com">Email Me</a></p>
             <p>&copy; 2026 Connor Bates | Cybersecurity &amp; CIS Portfolio</p>
         </footer>
-                    <!-- Website Sound Effect -->
-            <audio id="interface-sound" preload="auto">
-                <source src="media/interface_click.mp3" type="audio/mpeg">
-                Your browser does not support HTML5 audio.
-            </audio>
 
-            <!-- Website Sound Controls -->
-            <script src="scripts/sound.js" defer></script>
+        <!-- Website Sound Effect -->
+        <audio id="interface-sound" preload="auto">
+            <source src="media/interface_click.mp3" type="audio/mpeg">
+            Your browser does not support HTML5 audio.
+        </audio>
+
+        <!-- Website Sound Controls -->
+        <script src="scripts/sound.js" defer></script>
+
+        <!-- Website Interactivity -->
+        <script src="scripts/script.js" defer></script>
     </body>
 </html>

@@ -26,7 +26,17 @@
         </header>
 
         <nav>
-            <p>
+
+            <!-- Mobile Hamburger Menu -->
+            <button id="menu-toggle" type="button"
+                onclick="hamburger()"
+                aria-controls="menu-links"
+                aria-expanded="false"
+                aria-label="Toggle navigation menu">
+                &#9776; Menu
+            </button>
+
+            <p id="menu-links">
                 <a href="index.html">Home</a> &nbsp; &#9475; &nbsp;
                 <a href="about.html">About</a> &nbsp; &#9475; &nbsp;
                 <a href="skills.html" aria-current="page">Skills</a> &nbsp; &#9475; &nbsp;
@@ -327,5 +337,8 @@
 
         <!-- Website Sound Controls -->
         <script src="scripts/sound.js" defer></script>
+
+        <!-- Website Interactivity -->
+        <script src="scripts/script.js" defer></script>
     </body>
 </html>

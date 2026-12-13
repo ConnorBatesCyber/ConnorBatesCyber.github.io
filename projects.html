@@ -31,7 +31,17 @@
 
         <!-- Navigation -->
         <nav>
-            <p>
+
+        <!-- Mobile Hamburger Menu -->
+        <button id="menu-toggle" type="button"
+            onclick="hamburger()"
+            aria-controls="menu-links"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu">
+            &#9776; Menu
+        </button>
+
+        <p id="menu-links">
                 <a href="index.html">Home</a> &nbsp; &#9475; &nbsp;
                 <a href="about.html">About</a> &nbsp; &#9475; &nbsp;
                 <a href="skills.html">Skills</a> &nbsp; &#9475; &nbsp;
@@ -92,7 +102,27 @@
                         model evaluation, and the application of
                         machine learning in cybersecurity.
                     </p>
+                
+                <!-- Interactive Project Details -->
+                <button type="button" class="details-button"
+                    id="details-toggle"
+                    onclick="projectDetails()"
+                    aria-controls="project-details"
+                    aria-expanded="false">
+                    Show Project Details
+                </button>
 
+                <div id="project-details" hidden>
+                    <h4>Technical Experience</h4>   
+
+                    <ul>
+                        <li>Python and Jupyter Notebook</li>
+                        <li>Machine Learning Model Evaluation</li>
+                        <li>Cybersecurity Vulnerability Analysis</li>
+                        <li>Data Analysis and Visualization</li>
+                        <li>Cybersecurity Decision Support</li>
+                    </ul>
+                </div>
                     
                 <!-- CIS 490 Project Demonstration Video -->
                 <section class="project-video">
@@ -539,5 +569,8 @@
 
         <!-- Website Sound Controls -->
         <script src="scripts/sound.js" defer></script>
+
+        <!-- Website Interactivity -->
+        <script src="scripts/script.js" defer></script>
     </body>
 </html>
